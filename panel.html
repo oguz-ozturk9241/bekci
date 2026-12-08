@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bekçi</title>
+<style>
+:root{--bg:#f4f6f5;--yuzey:#fff;--cukur:#e9eeec;--yazi:#17201f;--soluk:#56625f;--cizgi:#d7dfdc;--ana:#0d6e62;--ana-acik:#dcefeb;--sari:#a35b00;--sari-acik:#fbeedb;--kirmizi:#a8323a;--kirmizi-acik:#f8e3e4;--yesil:#2f7d4f}
+@media (prefers-color-scheme:dark){:root{--bg:#111716;--yuzey:#18201f;--cukur:#222d2b;--yazi:#e4ecea;--soluk:#9aaaa6;--cizgi:#2e3a38;--ana:#4fc2b1;--ana-acik:#16332f;--sari:#f0b25c;--sari-acik:#33270f;--kirmizi:#ef8a91;--kirmizi-acik:#3a1d20;--yesil:#72cf95;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--yazi);font:16px/1.5 "Segoe UI",system-ui,sans-serif;padding:24px max(16px,3vw) 48px}
+.sayfa{max-width:1120px;margin:auto;display:grid;gap:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:26px;margin:0;line-height:1.1}
+h2{font-size:16px;margin:0 0 10px}
+.alt{color:var(--soluk);font-size:14px}
+.rozet{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:6px;background:var(--ana-acik);color:var(--ana)}
+.rozet.nobet{background:var(--sari-acik);color:var(--sari)}
+.dugmeler{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;padding:7px 12px;border-radius:7px;border:1px solid var(--cizgi);background:var(--yuzey);color:var(--yazi);cursor:pointer}
+button:hover{background:var(--cukur)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ana);outline-offset:2px}
+.kartlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kart{background:var(--cukur);border-radius:8px;padding:12px 14px}
+.kart b{display:block;font-size:24px;font-variant-numeric:tabular-nums;line-height:1.2}
+.iki{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:16px}
+.pano{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:10px;padding:16px;min-width:0}
+.gun-sec{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.gun-sec input{flex:1;min-width:0;accent-color:var(--ana)}
+svg{width:100%;height:auto;display:block}
+.isi{display:grid;grid-template-columns:minmax(92px,auto) repeat(4,minmax(46px,1fr));gap:3px;font-size:13px;align-items:center;overflow-x:auto}
+.isi .bas{text-align:center;color:var(--soluk);font-size:12px}
+.hucre{height:29px;border-radius:4px;display:grid;place-items:center;font-variant-numeric:tabular-nums;font-size:12px}
+.olay{border-top:1px solid var(--cizgi);padding:12px 0;display:grid;gap:6px}
+.olay:first-of-type{border-top:0}
+.olay b{overflow-wrap:anywhere}
+.yol{font-family:Consolas,monospace;font-size:12px;color:var(--soluk);overflow-wrap:anywhere}
+.durum{font-size:13px;font-weight:600}
+.durum.normal{color:var(--yesil)}.durum.supheli{color:var(--kirmizi)}
+.uyari{background:var(--kirmizi-acik);color:var(--kirmizi);padding:10px 14px;border-radius:8px}
+.bilgi{background:var(--ana-acik);border-radius:8px;padding:12px 14px;font-size:14px}
+.etiketler{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.etiket{font-size:13px;background:var(--cukur);border-radius:6px;padding:3px 9px}
+.kapi{border-top:1px solid var(--cizgi);padding:10px 0;display:grid;gap:4px}
+.kapi b{overflow-wrap:anywhere}
+.risk{font-size:12px;font-weight:600;padding:2px 7px;border-radius:5px;margin-left:6px;white-space:nowrap}
+.risk.yuksek{background:var(--kirmizi-acik);color:var(--kirmizi)}.risk.orta{background:var(--sari-acik);color:var(--sari)}.risk.dusuk{background:var(--cukur);color:var(--soluk)}
+.tum summary{cursor:pointer;font-size:14px;padding:8px 0;color:var(--ana)}
+.satir{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:baseline;border-top:1px solid var(--cizgi);padding:7px 0;font-size:14px}
+.satir span{overflow-wrap:anywhere}
+.cikik{opacity:.65}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="sayfa">
+<header>
+  <div><h1>Bekçi</h1><div class="alt" id="son">Veri bekleniyor</div></div>
+  <div class="dugmeler"><span class="rozet" id="mod"></span><button id="egit">Şimdi eğit</button><button id="durdur">Bekçiyi durdur</button></div>
+</header>
+<div class="uyari" id="uyari" hidden></div>
+<div class="bilgi" id="bilgi" hidden></div>
+<div class="kartlar">
+  <div class="kart"><span class="alt">Gün</span><b id="m-gun">-</b></div>
+  <div class="kart"><span class="alt">Görülen program</span><b id="m-program">-</b></div>
+  <div class="kart"><span class="alt">Kayıt</span><b id="m-kayit">-</b></div>
+  <div class="kart"><span class="alt">Veri boyutu</span><b id="m-db">-</b></div>
+  <div class="kart"><span class="alt">Onay bekleyen</span><b id="m-olay">-</b></div>
+</div>
+<div class="iki">
+  <section class="pano"><h2>Gün gün öğrenme hatası</h2><svg id="grafik" viewBox="0 0 460 190" role="img" aria-label="Günlük öğrenme hatası"></svg><div class="alt">Hata düştükçe bilgisayarının normalini daha iyi tanıyor.</div></section>
+  <section class="pano"><h2>Düğmeler</h2>
+    <div class="gun-sec"><label for="gunSec" class="alt">Eğitim günü</label><input id="gunSec" type="range" min="0" max="0" value="0"><span id="gunAd" class="alt"></span></div>
+    <div class="isi" id="isi"></div>
+    <div class="alt" style="margin-top:8px">Her sütun bir ara nöron, her sayı bir düğme. Turuncu artı, yeşil eksi yönde; renk koyulaştıkça bağlantı güçlenir.</div>
+  </section>
+</div>
+<section class="pano"><h2>Giriş kapıları</h2><div class="alt" id="kapiOzet" style="margin-bottom:10px">Kapılar taranıyor</div><div class="etiketler" id="kapiTur"></div><div id="kapiBekleyen"></div><details class="tum"><summary id="kapiSay">Bütün girişler</summary><div id="kapiListe"></div></details></section>
+<section class="pano"><h2>İnternet kapısı</h2><div class="alt" id="netOzet" style="margin-bottom:10px">İlk tarama yapılıyor</div><div class="kartlar" style="margin-bottom:12px"><div class="kart"><span class="alt">Bağlanan program</span><b id="n-program">-</b></div><div class="kart"><span class="alt">Görülen adres</span><b id="n-adres">-</b></div><div class="kart"><span class="alt">Bakılan indirme</span><b id="n-indirilen">-</b></div><div class="kart"><span class="alt">Bilinen kötü adres</span><b id="n-liste">-</b></div></div><div class="dugmeler" style="align-items:center;margin-bottom:10px"><button id="listeBtn">Tehdit listesini indir</button><span class="alt" id="listeMsg"></span></div><div id="netOlay"></div><details class="tum"><summary>En çok adrese bağlanan programlar</summary><div id="netEn"></div></details></section>
+<section class="pano"><h2>Dosya kapısı</h2><div class="alt" id="dosyaOzet" style="margin-bottom:10px">Yeni gelen .exe ve .dll dosyaları burada görünür.</div><div class="kartlar" style="margin-bottom:12px"><div class="kart"><span class="alt">Modelin baktığı</span><b id="d-bakildi">-</b></div><div class="kart"><span class="alt">Sırada</span><b id="d-sirada">-</b></div><div class="kart"><span class="alt">Şüpheli</span><b id="d-supheli">-</b></div><div class="kart"><span class="alt">Okunamayan</span><b id="d-okunamayan">-</b></div></div><div id="dosyaSon"></div></section>
+<section class="pano"><h2>Davranış ve dosya uyarıları</h2><div class="alt" id="davOzet" style="margin-bottom:10px">İlk tarama yapılıyor</div><div class="kartlar" style="margin-bottom:12px"><div class="kart"><span class="alt">Başlangıç kaydı</span><b id="v-kalici">-</b></div><div class="kart"><span class="alt">İzlenen program dosyası</span><b id="v-exe">-</b></div><div class="kart"><span class="alt">Bekleyen uyarı</span><b id="v-bekleyen">-</b></div></div><div id="davOlay"></div></section>
+<section class="pano"><h2>Program olayları</h2><div id="olaylar"></div></section>
+</div>
+<script>
+const JETON="__JETON__",$=i=>document.getElementById(i);let veri=null,secili=null,sonuncuda=true;
+const api=(y,g)=>fetch(y,{method:g?"POST":"GET",headers:{"X-Bekci-Jeton":JETON,"Content-Type":"application/json"},body:g?JSON.stringify(g):undefined}).then(r=>{if(!r.ok)throw 0;return r.json()});
+const tr=(n,b=0)=>Number(n).toLocaleString("tr-TR",{minimumFractionDigits:b,maximumFractionDigits:b});
+const el=(t,s,y)=>{const e=document.createElement(t);if(s)e.className=s;if(y!=null)e.textContent=y;return e};
+const svg=(t,a)=>{const e=document.createElementNS("http://www.w3.org/2000/svg",t);for(const k in a)e.setAttribute(k,a[k]);return e};
+function grafik(){const G=$("grafik");G.replaceChildren();const g=veri.gunler,S=getComputedStyle(document.documentElement),c=k=>S.getPropertyValue(k).trim();
+ if(!g.length){const t=svg("text",{x:230,y:95,"text-anchor":"middle","font-size":14,fill:c("--soluk")});t.textContent="İlk eğitimden sonra grafik burada görünecek";G.append(t);return}
+ const mx=Math.max(...g.map(d=>d.hata))*1.2||1,x=i=>g.length<2?245:48+i*(400/(g.length-1)),y=v=>160-v/mx*140;
+ [0,.5,1].forEach(o=>{const v=mx*o;G.append(svg("line",{x1:46,x2:452,y1:y(v),y2:y(v),stroke:c("--cizgi")}));const t=svg("text",{x:40,y:y(v)+4,"text-anchor":"end","font-size":11,fill:c("--soluk")});t.textContent=tr(v,3);G.append(t)});
+ if(g.length>1)G.append(svg("polyline",{points:g.map((d,i)=>x(i)+","+y(d.hata)).join(" "),fill:"none",stroke:c("--ana"),"stroke-width":2}));
+ g.forEach((d,i)=>{const on=i===secili;G.append(svg("circle",{cx:x(i),cy:y(d.hata),r:on?5:3,fill:c("--ana")}));if(i===0||i===g.length-1){const t=svg("text",{x:x(i),y:182,"text-anchor":g.length<2?"middle":i?"end":"start","font-size":11,fill:c("--soluk")});t.textContent=d.gun.slice(8)+"."+d.gun.slice(5,7);G.append(t)}})}
+function dugmeler(){const K=$("isi");K.replaceChildren();const g=veri.gunler[secili];$("gunAd").textContent=g?g.gun.slice(8)+"."+g.gun.slice(5,7):"-";if(!g){K.style.display="block";K.append(el("div","alt","Düğmeler ilk eğitimden sonra görünür."));return}K.style.display="";K.append(el("span"));for(let j=0;j<g.w.length;j++)K.append(el("span","bas","N"+(j+1)));const S=getComputedStyle(document.documentElement),en=Math.max(.01,...g.w.flat().map(Math.abs));
+ veri.ozellikler.forEach((a,i)=>{K.append(el("span",null,a));g.w.forEach(s=>{const d=s[i],h=el("span","hucre",tr(d,1)),o=Math.round(Math.abs(d)/en*72)+8,r=S.getPropertyValue(d<0?"--yesil":"--sari").trim();h.style.background=`color-mix(in srgb, ${r} ${o}%, transparent)`;h.title=a+": "+tr(d,3);K.append(h)})})}
+function olaylar(){const K=$("olaylar");K.replaceChildren();if(!veri.olaylar.length){K.append(el("div","alt",veri.nobet?"Şimdilik normal dışı bir şey yok.":`Olaylar ${veri.ogrenme_gunu}. günden sonra burada görünür. Bekçi şu an bilgisayarının normalini öğreniyor.`));return}
+ veri.olaylar.forEach(o=>{const d=el("div","olay");d.append(el("b",null,new Date(o.zaman*1000).toLocaleString("tr-TR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+" · "+o.ad),el("div","yol",o.yol),el("div","alt",o.neden+" Eşiğin "+tr(o.kat,1)+" katı."));
+  if(o.durum==="beklemede"){const b=el("div","dugmeler"),n=el("button",null,"Bu normal, öğren"),s=el("button",null,"Şüpheli işaretle");n.onclick=()=>karar(o.id,"normal");s.onclick=()=>karar(o.id,"supheli");b.append(n,s);d.append(b)}else d.append(el("span","durum "+o.durum,o.durum==="normal"?"Normal olarak öğrenilecek":"Şüpheli, öğrenilmeyecek"));K.append(d)})}
+const RISK={yuksek:"Yüksek",orta:"Orta",dusuk:"Düşük"},GUVEN={taban:"Evin hali",guvenli:"Güvenli",supheli:"Şüpheli",beklemede:"Onay bekliyor"};
+function taramaYaz(k){if(k.dosya==null)return null;let m=`${tr(k.dosya)} dosyaya bakıldı · ${tr(k.cal)} çalıştırılabilir`;if(k.gizli)m+=` · ${tr(k.gizli)} gizli`;if(k.autorun)m+=" · autorun.inf var";if(k.kesildi)m+=" · tarama sınırda kesildi";return m}
+function kapilar(){const K=veri.kapilar,L=K.liste,tak=L.filter(k=>k.takili),bek=L.filter(k=>k.guven==="beklemede");$("kapiOzet").textContent=K.uyari||(K.son_tarama?`${tr(tak.length)} giriş bağlı · son tarama ${new Date(K.son_tarama*1000).toLocaleTimeString("tr-TR")}`:"İlk tarama yapılıyor");const say={};tak.forEach(k=>say[k.tur]=(say[k.tur]||0)+1);$("kapiTur").replaceChildren(...Object.entries(say).sort((a,b)=>b[1]-a[1]).map(([a,n])=>el("span","etiket",`${a} ${n}`)));
+ const B=$("kapiBekleyen");B.replaceChildren();if(!bek.length)B.append(el("div","alt","Onay bekleyen yeni giriş yok."));bek.forEach(k=>{const d=el("div","kapi"),b=el("b",null,k.tur+" · "+k.ad);b.append(el("span","risk "+k.risk,RISK[k.risk]));d.append(b,el("div","yol",k.ayrinti||""),el("div","alt",k.neden));const t=taramaYaz(k);if(t)d.append(el("div","alt",t));if(k.ornekler.length)d.append(el("div","yol",k.ornekler.join(" · ")));const a=el("div","dugmeler"),g=el("button",null,"Bu benim, güvenli"),s=el("button",null,"Şüpheli işaretle");g.onclick=()=>kapiKarar(k.id,"guvenli");s.onclick=()=>kapiKarar(k.id,"supheli");a.append(g,s);d.append(a);B.append(d)});
+ $("kapiSay").textContent=`Bütün girişler (${tr(L.length)})`;$("kapiListe").replaceChildren(...L.map(k=>{const r=el("div","satir"+(k.takili?"":" cikik")),a=el("span",null,k.tur+" · "+k.ad+(k.takili?"":" (çıkarıldı)"));const t=taramaYaz(k);r.append(a,el("span","alt",GUVEN[k.guven]||k.guven));if(t){const x=el("span","alt",t);x.style.gridColumn="1/-1";r.append(x)}return r}))}
+async function kapiKarar(id,k){await api("/api/kapi",{id,karar:k});yenile()}
+function internet(){const N=veri.internet;$("netOzet").textContent=N.uyari||(N.son_tarama?"Son tarama "+new Date(N.son_tarama*1000).toLocaleTimeString("tr-TR"):"İlk tarama yapılıyor");$("n-program").textContent=tr(N.program);$("n-adres").textContent=tr(N.adres);$("n-indirilen").textContent=tr(N.indirilen);$("n-liste").textContent=N.liste_son?tr(N.liste_sayi):"Yok";if(!listeOnay)$("listeBtn").textContent=N.guncelleniyor?"İndiriliyor":N.liste_son?"Listeyi güncelle":"Tehdit listesini indir";$("listeMsg").textContent=N.mesaj||(N.liste_son?`${N.kaynak} · ${new Date(N.liste_son*1000).toLocaleDateString("tr-TR")}`:`Kaynak: ${N.kaynak}. Onaylamadan indirilmez.`);
+ const K=$("netOlay"),V=$("davOlay"),ayri=o=>o.tur==="dosya"||o.tur==="davranis";K.replaceChildren();V.replaceChildren();if(!N.olaylar.some(o=>!ayri(o)))K.append(el("div","alt","İnternet kapısında bekleyen olay yok."));if(!N.olaylar.some(ayri))V.append(el("div","alt","Şimdilik şüpheli davranış veya dosya yok."));N.olaylar.forEach(o=>{const d=el("div","kapi"),b=el("b",null,o.baslik);b.append(el("span","risk "+o.risk,RISK[o.risk]));d.append(b,el("div","yol",o.ayrinti));if(o.durum==="beklemede"){const a=el("div","dugmeler"),g=el("button",null,"Bu normal"),s=el("button",null,"Şüpheli işaretle");g.onclick=()=>agKarar(o.id,"normal");s.onclick=()=>agKarar(o.id,"supheli");a.append(g,s);d.append(a)}else d.append(el("span","durum "+o.durum,o.durum==="normal"?"Normal kabul edildi":"Şüpheli işaretlendi"));(ayri(o)?V:K).append(d)});
+ $("netEn").replaceChildren(...N.enler.map(x=>{const r=el("div","satir");r.append(el("span",null,x.ad),el("span","alt",tr(x.adres)+" adres"));return r}))}
+let listeOnay=false;async function agKarar(id,k){await api("/api/ag-karar",{id,karar:k});yenile()}
+$("listeBtn").onclick=async e=>{if(veri&&veri.internet.guncelleniyor)return;if(!listeOnay){listeOnay=true;e.target.textContent="İndirmeyi onayla";$("listeMsg").textContent=`${veri.internet.kaynak} listesi indirilecek. Bilgisayarından veri gönderilmez.`;setTimeout(()=>{listeOnay=false;if(veri)internet()},8000);return}listeOnay=false;await api("/api/tehdit-guncelle",{});setTimeout(yenile,700);setTimeout(yenile,4000)};
+const DOSYA_DURUM={sirada:"Sırada",yapi_degil:"Program yapısı yok",okunamadi:"Okunamadı",buyuk:"100 MB üstü, okunmadı"},DOSYA_SEVIYE={dusuk:"Düşük",dikkat:"Dikkat",yuksek:"Yüksek"};
+function dosyaKapisi(){const D=veri.dosya;$("dosyaOzet").textContent=D.uyari||"Sadece yeni gelen .exe ve .dll dosyalarına bakılır. Hiçbiri çalıştırılmaz.";$("d-bakildi").textContent=tr(D.bakildi);$("d-sirada").textContent=tr(D.sirada);$("d-supheli").textContent=tr(D.supheli);$("d-okunamayan").textContent=tr(D.okunamayan);$("dosyaSon").replaceChildren(...D.son.map(x=>{const r=el("div","satir");r.append(el("span",null,x.ad),el("span","alt",x.durum==="bakildi"?`${DOSYA_SEVIYE[x.seviye]} · %${tr(x.puan*100,1)}`:DOSYA_DURUM[x.durum]||x.durum));const k=el("span","alt",x.kaynak);k.style.gridColumn="1/-1";r.append(k);return r}))}
+function davranis(){const D=veri.davranis;$("davOzet").textContent=D.uyari||(D.son_tarama?"Son tarama "+new Date(D.son_tarama*1000).toLocaleTimeString("tr-TR")+(D.kesildi?" · dosya sınırına ulaşıldı":""):"İlk tarama yapılıyor");$("v-kalici").textContent=tr(D.kalici);$("v-exe").textContent=tr(D.exe);$("v-bekleyen").textContent=tr(D.bekleyen)}
+function ciz(){const v=veri;kapilar();internet();dosyaKapisi();davranis();$("mod").textContent=v.nobet?"Nöbet modu":`Öğrenme modu · ${Math.min(v.gun_no,v.ogrenme_gunu)}/${v.ogrenme_gunu}`;$("mod").className="rozet"+(v.nobet?" nobet":"");$("son").textContent=v.son_ornek?"Son bakış: "+new Date(v.son_ornek*1000).toLocaleTimeString("tr-TR"):"İlk bakış yapılıyor";$("m-gun").textContent=v.gun_no;$("m-program").textContent=tr(v.program);$("m-kayit").textContent=tr(v.kayit);$("m-db").textContent=tr(v.db_mb,1)+" MB";$("m-olay").textContent=v.olaylar.filter(o=>o.durum==="beklemede").length+v.kapilar.liste.filter(k=>k.guven==="beklemede").length+v.internet.olaylar.filter(o=>o.durum==="beklemede").length;$("uyari").hidden=!v.uyari;$("uyari").textContent=v.uyari;const b=$("bilgi");b.hidden=!(v.egitiliyor||!v.gunler.length);b.textContent=v.egitiliyor?"Eğitim sürüyor. Düğmeler ayarlanıyor.":`İlk eğitim için ${tr(v.en_az_kayit)} kayıt gerekiyor. Şu an ${tr(v.kayit)} kayıt var; ilk özet yaklaşık 5 dakika sonra yazılır.`;const r=$("gunSec");r.max=Math.max(0,v.gunler.length-1);if(sonuncuda||secili==null)secili=Math.max(0,v.gunler.length-1);r.value=secili;r.disabled=v.gunler.length<2;grafik();dugmeler();olaylar()}
+async function yenile(){try{veri=await api("/api/durum");ciz()}catch{$("uyari").hidden=false;$("uyari").textContent="Bekçiye ulaşılamıyor. Çalışmıyor olabilir."}}
+async function karar(id,k){await api("/api/olay",{id,karar:k});yenile()}
+$("gunSec").oninput=e=>{secili=+e.target.value;sonuncuda=secili===veri.gunler.length-1;grafik();dugmeler()};
+$("egit").onclick=async()=>{await api("/api/egit",{});setTimeout(yenile,500)};
+let onay=false;$("durdur").onclick=async e=>{if(!onay){onay=true;e.target.textContent="Durdurmayı onayla";setTimeout(()=>{onay=false;e.target.textContent="Bekçiyi durdur"},4000);return}await api("/api/durdur",{});$("uyari").hidden=false;$("uyari").textContent="Bekçi durduruldu. Tekrar başlatmak için baslat.bat dosyasını aç."};
+yenile();setInterval(yenile,15000);
+</script>
+</body>
+</html>
